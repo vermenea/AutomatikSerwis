@@ -1,6 +1,5 @@
-import Navbar from "./nav/NavBar"
+import Navbar from './nav/NavBar';
 
-export default function Header(){
-    return <Navbar/>
-
+export default function Header() {
+  return <Navbar />;
 }
