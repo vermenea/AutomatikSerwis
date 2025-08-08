@@ -38,7 +38,7 @@ export default function Heading() {
       />
       <div className='absolute inset-0'></div>
       <motion.div
-        className='absolute z-20 w-full flex flex-col items-center justify-start'
+        className='absolute w-full flex flex-col items-center justify-start'
         initial={{ opacity: 0, x: 40 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 1, ease: 'easeOut' }}
