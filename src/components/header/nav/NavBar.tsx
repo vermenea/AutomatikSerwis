@@ -3,7 +3,7 @@ import Logo from '@/components/Logo';
 
 const Navbar: React.FC = () => {
   return (
-    <nav className='fixed top-0 z-10 w-full bg-black/50 backdrop-blur-md text-gray-300 p-3 font-semibold flex justify-between items-center min-h-[70px] gap-10'>
+    <nav className='fixed top-0 z-20 w-full bg-black/50 backdrop-blur-md text-gray-300 p-3 font-semibold flex justify-between items-center min-h-[70px] gap-10'>
       <Logo />
 
       <ul className='flex justify-between items-center gap-15 text-gray-300'>
