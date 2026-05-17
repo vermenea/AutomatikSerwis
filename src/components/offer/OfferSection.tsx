@@ -4,39 +4,27 @@ import Button from '../ui/Button';
 
 export default function OfferSection() {
   return (
-    <section className='flex flex-col items-center justify-center px-4 py-6 bg-black text-gray-300'>
-      <div className='w-full max-w-6xl flex flex-col lg:flex-row items-center gap-12'>
-        <div className='flex-1 flex flex-col items-start'>
-          <h2 className='mb-6 text-4xl font-bold'>O nas</h2>
-          <p className='mb-4 text-lg'>
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolore
-            blanditiis ipsa sint perferendis ratione praesentium accusantium,
-            aut recusandae? Accusantium eligendi impedit nihil, delectus ullam
-            ab unde tempora quo incidunt eveniet.
-          </p>
-          <p className='mb-8 text-lg'>
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolore
-            blanditiis ipsa sint perferendis ratione praesentium accusantium,
-            aut recusandae? Accusantium eligendi impedit nihil, delectus ullam
-            ab unde tempora quo incidunt eveniet.
-          </p>
-          <Button title='Umów się' href='/kontakt' />
+    <section id='about' className='rounded-[2rem] border border-slate-800 bg-slate-950/80 px-6 py-12 shadow-[0_30px_90px_-30px_rgba(15,23,42,0.8)]'>
+      <div className='mx-auto flex max-w-[1240px] flex-col gap-10 lg:flex-row lg:items-center'>
+        <div className='flex-1 space-y-6 text-slate-200'>
+          <p className='text-sky-400 uppercase tracking-[0.2em] text-sm'>O nas</p>
+          <h2 className='text-4xl font-semibold sm:text-5xl'>Doświadczenie, na które możesz liczyć</h2>
+          <p className='text-lg leading-8 text-slate-300'>Od lat dbamy o samochody naszych klientów, łącząc pasję z nowoczesnymi technologiami. Zapewniamy rzetelną obsługę, uczciwe podejście i najwyższą jakość usług.</p>
+          <p className='text-lg leading-8 text-slate-400'>Specjalizujemy się w naprawie skrzyń automatycznych, diagnostyce samochodowej oraz serwisie eksploatacyjnym. W naszym warsztacie możesz liczyć na indywidualne podejście i profesjonalne wsparcie.</p>
+          <Button title='Dowiedz się więcej' href='/kontakt' />
         </div>
 
-        <div className='flex-1 flex justify-center items-center'>
-          <Image
-            src={workshop}
-            alt='Warsztat'
-            quality={85}
-            className='rounded-md shadow-lg object-cover'
-            width={520}
-            height={350}
-            style={{
-              maxWidth: '100%',
-              height: 'auto',
-              aspectRatio: '16/10',
-            }}
-          />
+        <div className='flex-1'>
+          <div className='overflow-hidden rounded-[2rem] border border-slate-700 shadow-2xl shadow-slate-950/60'>
+            <Image
+              src={workshop}
+              alt='Warsztat'
+              quality={85}
+              width={720}
+              height={520}
+              className='h-full w-full object-cover'
+            />
+          </div>
         </div>
       </div>
     </section>
