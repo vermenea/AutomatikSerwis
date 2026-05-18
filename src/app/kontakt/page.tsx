@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { Mail, Phone, Clock3, MapPin, ArrowRight } from 'lucide-react';
 
 export default function ContactPage() {
@@ -29,13 +28,7 @@ export default function ContactPage() {
         {/* TOP SECTION */}
         <section className='mx-auto grid max-w-[1200px] gap-6 grid-cols-1 lg:gap-10 lg:grid-cols-[420px_1fr] lg:items-start'>
           {/* LEFT CONTACT INFO */}
-          <motion.div
-            className='space-y-5 w-full sm:space-y-8'
-            initial={{ opacity: 0, x: -16 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.65, ease: 'easeOut' }}
-          >
+          <div className='space-y-5 w-full sm:space-y-8'>
             {/* INFO CARD */}
             <div className='rounded-2xl border border-slate-800 bg-slate-950/80 p-5 shadow-[0_30px_100px_-40px_rgba(15,23,42,0.8)] sm:rounded-[2rem] sm:p-8'>
               <h2 className='text-2xl font-semibold text-white sm:text-3xl'>
@@ -125,16 +118,10 @@ export default function ContactPage() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* RIGHT FORM */}
-          <motion.div
-            className='h-fit w-full rounded-2xl border border-slate-800 bg-slate-950/80 p-5 shadow-[0_30px_100px_-40px_rgba(15,23,42,0.8)] sm:rounded-[2.5rem] sm:p-6 lg:p-10'
-            initial={{ opacity: 0, x: 16 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.65, ease: 'easeOut' }}
-          >
+          <div className='h-fit w-full rounded-2xl border border-slate-800 bg-slate-950/80 p-5 shadow-[0_30px_100px_-40px_rgba(15,23,42,0.8)] sm:rounded-[2.5rem] sm:p-6 lg:p-10'>
             <div className='mb-6 sm:mb-8'>
               <p className='text-xs uppercase tracking-[0.25em] text-sky-400 sm:text-sm'>
                 Formularz kontaktowy
@@ -210,7 +197,7 @@ export default function ContactPage() {
               i będą przechowywane wyłącznie przez okres niezbędny do realizacji
               kontaktu.
             </p>
-          </motion.div>
+          </div>
         </section>
 
         {/* MAP */}
