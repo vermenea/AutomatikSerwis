@@ -1,12 +1,19 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Poppins } from 'next/font/google';
-import '../style/globals.css';
 import Wrapper from '@/components/layout/Wrapper';
+import '../style/globals.css';
+
 
 const poppins = Poppins({
   weight: ['400', '600'],
   subsets: ['latin', 'latin-ext'],
 });
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+};
 
 export const metadata: Metadata = {
   title:

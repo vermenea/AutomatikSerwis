@@ -1,12 +1,12 @@
 import Image from 'next/image';
 import ravenol from '../../public/ravenoil.png';
-import mercedes from '../../public/mercedes.svg.png';
+import mercedes from '../../public/merc_logo.png';
 
 export default function PartnersBanner() {
   return (
     <section
       id='partners'
-      className='relative overflow-hidden border-y border-slate-800 bg-black py-16'
+      className='relative overflow-hidden bg-black py-24 before:absolute before:left-0 before:top-1/2 before:h-px before:w-full before:-translate-y-1/2 before:bg-gradient-to-r before:from-transparent before:via-slate-800 before:to-transparent'
     >
       {/* Background glow */}
       <div className='absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(59,130,246,0.18),transparent_70%)]' />
@@ -54,15 +54,12 @@ export default function PartnersBanner() {
             <Image
               src={mercedes}
               alt='Mercedes-Benz logo'
-              width={200}
+              width={80}
               height={80}
-              className='relative object-contain opacity-80 grayscale transition-all duration-300 group-hover:scale-105 group-hover:opacity-100 group-hover:grayscale-0'
+              className='relative object-contain brightness-125 contrast-125 opacity-90 drop-shadow-[0_0_18px_rgba(255,255,255,0.18)] transition-all duration-300 group-hover:scale-105 group-hover:opacity-100'
             />
           </div>
         </div>
-
-        {/* Bottom subtle accent */}
-        <div className='h-px w-full max-w-5xl bg-gradient-to-r from-transparent via-slate-700 to-transparent' />
       </div>
     </section>
   );

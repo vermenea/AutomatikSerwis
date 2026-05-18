@@ -2,81 +2,95 @@
 
 import Image from 'next/image';
 import Button from '../ui/Button';
-import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { Clock3 } from 'lucide-react';
 
 export default function Heading() {
-  const [currentYear, setCurrentYear] = useState<number>(0);
-  const targetYear = 25;
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentYear((prevYear) => {
-        if (prevYear < targetYear) {
-          return prevYear + 1;
-        }
-        clearInterval(interval);
-        return prevYear;
-      });
-    }, 40);
-
-    return () => clearInterval(interval);
-  }, []);
-
   return (
     <section id='home' className='relative overflow-hidden bg-black'>
+      {/* BACKGROUND */}
       <div className='absolute inset-0'>
         <Image
           src='/headingimg.png'
-          alt='Ujęcie koła mercedesa z boku na czarno białym tle'
+          alt='Ujęcie koła mercedesa'
           fill
-          className='object-cover object-center'
-          quality={100}
           priority
+          quality={100}
+          className='object-cover object-center'
         />
-        <div className='absolute inset-0 bg-black/70' />
-        <div className='absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(14,165,233,0.18),transparent_25%),linear-gradient(180deg,rgba(15,23,42,0.15),rgba(0,0,0,0.92))]' />
+
+        {/* Dark overlay */}
+        <div className='absolute inset-0 bg-black/45' />
+
+        {/* Blue cinematic overlay */}
+        <div className='absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(14,165,233,0.16),transparent_25%),linear-gradient(180deg,rgba(15,23,42,0.12),rgba(0,0,0,0.94))]' />
+
+        {/* Side vignette */}
+        <div className='absolute inset-0 bg-gradient-to-r from-black/10 via-transparent to-black/70' />
       </div>
 
+      {/* CONTENT */}
       <motion.div
-        className='relative z-10 mx-auto flex min-h-[92vh] max-w-[1320px] items-center px-6 py-24 text-slate-100 sm:px-10 lg:px-14'
+        className='relative z-10 mx-auto flex min-h-[92vh] max-w-[1320px] items-center justify-center px-4 py-12 text-slate-100 sm:px-6 md:px-10 lg:px-14 lg:py-24'
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, ease: 'easeOut' }}
       >
-        <div className='grid w-full gap-10 lg:grid-cols-[1.4fr_0.95fr] lg:items-center'>
-          <div className='flex flex-col justify-center gap-8'>
-            <div className='inline-flex rounded-full border border-slate-600 bg-slate-950/60 px-5 py-2 text-sm uppercase tracking-[0.32em] text-sky-400 shadow-[0_18px_50px_-30px_rgba(2,12,27,0.7)]'>
-              profesjonalny serwis samochodowy
-            </div>
-
+        <div className='mt-20 w-full max-w-[1080px]'>
+          {/* LEFT SIDE */}
+          <div className='flex flex-col justify-center gap-6 items-start '>
             <div className='space-y-6'>
-              <h1 className='text-4xl font-black uppercase leading-tight text-white sm:text-5xl md:text-6xl lg:text-7xl'>
-                <span className='block bg-gradient-to-r from-sky-400 via-[#21AFFF] to-[#5DC5FF] bg-clip-text text-transparent'>twoje auto</span>
-                <span className='block'>zasługuje na najlepszą opiekę</span>
+              <h1 className='max-w-[820px] text-4xl font-semibold uppercase leading-[0.92] tracking-[-0.06em] text-white [text-shadow:0_0_40px_rgba(14,165,233,0.08)] sm:text-6xl md:text-7xl lg:text-[108px]'>
+                <span className='block bg-gradient-to-r from-sky-400 via-sky-500 to-cyan-300 bg-clip-text font-bold text-transparent'>
+                  twoje auto
+                </span>
+
+                <span className='block'>zasługuje na</span>
+
+                <span className='block'>najlepszą opiekę</span>
               </h1>
-              <p className='max-w-2xl text-base text-slate-300 sm:text-lg md:text-xl'>Profesjonalny serwis, nowoczesna diagnostyka i doświadczenie, na którym możesz polegać.</p>
+
+              <p className='max-w-[760px] text-base leading-7 text-slate-300 sm:text-lg sm:leading-8 md:text-xl'>
+                Profesjonalny serwis, nowoczesna diagnostyka i doświadczenie, na
+                którym możesz polegać.
+              </p>
             </div>
 
-            <div className='flex flex-col gap-4 sm:flex-row sm:items-center'>
+            {/* CTA + HOURS */}
+            <div className='flex flex-col gap-5 pt-2 sm:flex-row sm:items-center'>
               <Button title='umów się na wizytę' href='/kontakt' />
-              <div className='inline-flex items-center justify-center rounded-full border border-slate-700 bg-slate-900/75 px-5 py-3 text-sm uppercase tracking-[0.18em] text-slate-200 shadow-lg shadow-black/30'>
-                25+ lat doświadczenia
-              </div>
-            </div>
-          </div>
 
-          <div className='grid gap-5'>
-            <div className='rounded-[2rem] border border-slate-700 bg-slate-950/85 p-6 shadow-2xl shadow-slate-950/70 backdrop-blur-xl'>
-              <p className='text-xs uppercase tracking-[0.22em] text-sky-400'>Jesteśmy otwarci</p>
-              <h2 className='mt-4 text-2xl font-semibold text-white sm:text-3xl'>Od poniedziałku do piątku</h2>
-              <p className='mt-3 text-3xl font-bold text-slate-100'>8:00 - 17:00</p>
-              <p className='mt-4 text-sm leading-6 text-slate-400'>Zapraszamy do kontaktu i umawiania wizyt. Szybka obsługa, fachowa pomoc i elastyczne terminy.</p>
-            </div>
-            <div className='rounded-[2rem] border border-slate-700 bg-slate-950/85 p-6 shadow-2xl shadow-slate-950/70 backdrop-blur-xl'>
-              <p className='text-xs uppercase tracking-[0.22em] text-sky-400'>Oferta</p>
-              <h2 className='mt-4 text-2xl font-semibold text-white sm:text-3xl'>Naprawa skrzyń automatycznych</h2>
-              <p className='mt-4 text-sm leading-6 text-slate-400'>Diagnostyka, serwis i naprawy układów napędowych oraz kompleksowa obsługa samochodów wielu marek.</p>
+              {/* HOURS CARD */}
+              <div className='relative overflow-hidden rounded-2xl border border-sky-900/40 bg-[rgba(2,6,23,0.78)] px-5 py-4 shadow-[0_20px_60px_-30px_rgba(14,165,233,0.25)] backdrop-blur-2xl'>
+                {/* glow */}
+                <div className='absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.14),transparent_45%)]' />
+
+                <div className='relative z-10 flex items-center gap-4'>
+                  {/* ICON */}
+                  <div className='flex h-11 w-11 items-center justify-center rounded-full border border-sky-500/20 bg-slate-950/80'>
+                    <Clock3
+                      size={18}
+                      className='text-sky-400'
+                      strokeWidth={1.8}
+                    />
+                  </div>
+
+                  {/* CONTENT */}
+                  <div>
+                    <p className='text-[10px] uppercase tracking-[0.24em] text-sky-400'>
+                      Godziny otwarcia
+                    </p>
+
+                    <p className='mt-1 text-lg font-semibold leading-none text-white'>
+                      8:00 – 17:00
+                    </p>
+
+                    <p className='mt-1 text-xs text-slate-400'>
+                      Poniedziałek – Piątek
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

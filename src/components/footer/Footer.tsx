@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import footerBg from '../../../public/metalbg.jpg';
@@ -14,13 +15,16 @@ export default function Footer() {
   const [currentYear, setCurrentYear] = useState(new Date().getFullYear());
 
   return (
-    <footer
+    <motion.footer
       className='w-full text-slate-300 py-8'
       style={{
         backgroundImage: `url('${footerBg.src}')`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7, ease: 'easeOut' }}
     >
       <div className='container mx-auto flex flex-col md:flex-row justify-between items-start md:items-center px-4 text-left'>
         <div className='flex flex-col md:flex-row items-start md:items-center mb-4 md:mb-0'>
@@ -30,7 +34,7 @@ export default function Footer() {
               href='http://www.automatikserwis.pl'
               target='_blank'
               rel='noopener noreferrer'
-              className='text-base mt-2 md:mt-0 hover:underline text-sky-200'
+              className='text-base mt-2 md:mt-0 hover:underline text-sky-400'
             >
               www.automatikserwis.pl
             </Link>
@@ -88,10 +92,10 @@ export default function Footer() {
         </address>
       </div>
       <div className='mt-4 border-t border-gray-500 pt-4 text-center'>
-        <p className='text-sky-300'>
-          AutomatikSerwis &copy; {currentYear} | Powered by vermenea
+        <p className='text-sky-400'>
+          AutomatikSerwis &copy; {currentYear} Wszystkie prawa zastrzeżone.
         </p>
       </div>
-    </footer>
+    </motion.footer>
   );
 }
